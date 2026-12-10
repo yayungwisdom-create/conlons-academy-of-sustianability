@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Staff sign in | Conlons Academy</title><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; form-action 'self'; base-uri 'self'; object-src 'none'"><meta name="theme-color" content="#0e2358">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css"></head>
+<body class="login-body">
+<!-- One page for everything: only this sign-in form exists until Firebase confirms an authorised admin.
+     The dashboard itself is created by admin.js after that check, so there is no separate dashboard file to open directly. -->
+<div id="boot" class="boot"><img src="../assets/img/emblem.png" alt="" width="72" height="63"><p>Checking your sign-in…</p></div>
+
+<div class="login-bg" aria-hidden="true"></div>
+<main class="login" id="login" hidden>
+  <div class="login-card">
+    <img src="../assets/img/emblem.png" alt="Conlons Academy crest" width="96" height="84">
+    <h1>Admissions dashboard</h1>
+    <p class="sub">Sign in with your staff account to view applications and manage the curriculum.</p>
+    <div id="alert" class="alert" role="alert" hidden></div>
+    <form id="form" novalidate>
+      <label class="fl"><span>Email</span><input id="email" type="email" autocomplete="username" required inputmode="email" autocapitalize="off" spellcheck="false"></label>
+      <label class="fl"><span>Password</span><span class="pw"><input id="pass" type="password" autocomplete="current-password" required minlength="6"><button type="button" id="eye" aria-label="Show password">Show</button></span></label>
+      <label class="chk"><input type="checkbox" id="keep" checked> Keep me signed in on this device</label>
+      <button class="btn" id="go" type="submit">Sign in</button>
+      <button class="link" id="forgot" type="button">Forgot your password?</button>
+    </form>
+    <a class="back" href="../index.html">&larr; Back to website</a>
+  </div>
+  <p class="legal">Authorised Conlons Academy staff only. Access attempts are logged by Google Firebase.</p>
+</main>
+
+<div id="app" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Details"><div class="scrim2" data-x></div><div class="panel"><div id="dBody"></div></div></aside>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../js/firebase-config.js"></script>
+<script src="../js/pdf.js"></script>
+<script src="../js/programmes-data.js"></script>
+<script src="templates.js"></script>
+<script src="messages.js"></script>
+<script src="admin.js"></script>
+</body></html>

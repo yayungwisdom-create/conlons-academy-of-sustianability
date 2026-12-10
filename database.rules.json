@@ -1,0 +1,457 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "applications": {
+      ".read": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      ".indexOn": [
+        "createdAt",
+        "status"
+      ],
+      "$id": {
+        ".write": "(!data.exists() && newData.exists()) || (auth != null && (auth.token.email == 'conlonsacademy@gmail.com'))",
+        ".validate": "newData.hasChildren(['ref','fullName','status','seen','createdAt','email','phone','diploma'])",
+        "ref": {
+          ".validate": "newData.isString() && newData.val().matches(/^CABS-[0-9]{4}-[A-Z0-9]{8}$/)"
+        },
+        "fullName": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 120 && newData.val().matches(/^[^@ ]+@[^@ ]+[.][^@ ]+$/)"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length >= 7 && newData.val().length <= 30"
+        },
+        "diploma": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 260"
+        },
+        "institution": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 160"
+        },
+        "country": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "partner": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 200"
+        },
+        "credential": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 140"
+        },
+        "attendance": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 160"
+        },
+        "sponsorship": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+        },
+        "category": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+        },
+        "goal": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1600"
+        },
+        "source": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 10"
+        },
+        "declared": {
+          ".validate": "newData.isBoolean() && newData.val() === true"
+        },
+        "documents": {
+          ".validate": "newData.hasChildren() && newData.numChildren() <= 10",
+          "$i": {
+            ".validate": "newData.hasChildren(['name','path','size'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+            },
+            "path": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
+            },
+            "size": {
+              ".validate": "newData.isNumber() && newData.val() <= 5242880"
+            },
+            "type": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 120"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "status": {
+          ".validate": "newData.isString() && ((!data.exists() && newData.val() === 'new') || (data.exists() && (auth != null && (auth.token.email == 'conlonsacademy@gmail.com')) && newData.val().matches(/^(new|reviewing|accepted|waitlisted|rejected)$/)))"
+        },
+        "seen": {
+          ".validate": "newData.isBoolean() && (data.exists() || newData.val() === false)"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "notes": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 2000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "enquiries": {
+      ".read": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      ".indexOn": [
+        "createdAt",
+        "status"
+      ],
+      "$id": {
+        ".write": "(!data.exists() && newData.exists()) || (auth != null && (auth.token.email == 'conlonsacademy@gmail.com'))",
+        ".validate": "newData.hasChildren(['ref','fullName','status','seen','createdAt','email','message'])",
+        "ref": {
+          ".validate": "newData.isString() && newData.val().matches(/^CABS-[0-9]{4}-[A-Z0-9]{8}$/)"
+        },
+        "fullName": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 120 && newData.val().matches(/^[^@ ]+@[^@ ]+[.][^@ ]+$/)"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1600"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length >= 7 && newData.val().length <= 30"
+        },
+        "status": {
+          ".validate": "newData.isString() && ((!data.exists() && newData.val() === 'new') || (data.exists() && (auth != null && (auth.token.email == 'conlonsacademy@gmail.com')) && newData.val().matches(/^(new|replied|archived)$/)))"
+        },
+        "seen": {
+          ".validate": "newData.isBoolean() && (data.exists() || newData.val() === false)"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "notes": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 2000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "mou": {
+      ".read": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      ".indexOn": [
+        "createdAt",
+        "status"
+      ],
+      "$id": {
+        ".write": "(!data.exists() && newData.exists()) || (auth != null && (auth.token.email == 'conlonsacademy@gmail.com'))",
+        ".validate": "newData.hasChildren(['ref','fullName','status','seen','createdAt','email','institution','country'])",
+        "ref": {
+          ".validate": "newData.isString() && newData.val().matches(/^CABS-[0-9]{4}-[A-Z0-9]{8}$/)"
+        },
+        "fullName": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 120 && newData.val().matches(/^[^@ ]+@[^@ ]+[.][^@ ]+$/)"
+        },
+        "institution": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 160"
+        },
+        "country": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "role": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length >= 7 && newData.val().length <= 30"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1600"
+        },
+        "status": {
+          ".validate": "newData.isString() && ((!data.exists() && newData.val() === 'new') || (data.exists() && (auth != null && (auth.token.email == 'conlonsacademy@gmail.com')) && newData.val().matches(/^(new|replied|archived)$/)))"
+        },
+        "seen": {
+          ".validate": "newData.isBoolean() && (data.exists() || newData.val() === false)"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "notes": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 2000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "prospectus": {
+      ".read": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      ".indexOn": [
+        "createdAt",
+        "status"
+      ],
+      "$id": {
+        ".write": "(!data.exists() && newData.exists()) || (auth != null && (auth.token.email == 'conlonsacademy@gmail.com'))",
+        ".validate": "newData.hasChildren(['ref','fullName','status','seen','createdAt','email'])",
+        "ref": {
+          ".validate": "newData.isString() && newData.val().matches(/^CABS-[0-9]{4}-[A-Z0-9]{8}$/)"
+        },
+        "fullName": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 120 && newData.val().matches(/^[^@ ]+@[^@ ]+[.][^@ ]+$/)"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length >= 7 && newData.val().length <= 30"
+        },
+        "status": {
+          ".validate": "newData.isString() && ((!data.exists() && newData.val() === 'new') || (data.exists() && (auth != null && (auth.token.email == 'conlonsacademy@gmail.com')) && newData.val().matches(/^(new|replied|archived)$/)))"
+        },
+        "seen": {
+          ".validate": "newData.isBoolean() && (data.exists() || newData.val() === false)"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "notes": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 2000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "uploads": {
+      ".read": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      ".indexOn": [
+        "createdAt",
+        "status"
+      ],
+      "$id": {
+        ".write": "(!data.exists() && newData.exists()) || (auth != null && (auth.token.email == 'conlonsacademy@gmail.com'))",
+        ".validate": "newData.hasChildren(['ref','fullName','status','seen','createdAt','files'])",
+        "ref": {
+          ".validate": "newData.isString() && newData.val().matches(/^CABS-[0-9]{4}-[A-Z0-9]{8}$/)"
+        },
+        "fullName": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 120 && newData.val().matches(/^[^@ ]+@[^@ ]+[.][^@ ]+$/)"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length >= 7 && newData.val().length <= 30"
+        },
+        "note": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1000"
+        },
+        "files": {
+          ".validate": "newData.hasChildren() && newData.numChildren() <= 10",
+          "$i": {
+            ".validate": "newData.hasChildren(['name','path','size'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+            },
+            "path": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
+            },
+            "size": {
+              ".validate": "newData.isNumber() && newData.val() <= 5242880"
+            },
+            "type": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 120"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "status": {
+          ".validate": "newData.isString() && ((!data.exists() && newData.val() === 'new') || (data.exists() && (auth != null && (auth.token.email == 'conlonsacademy@gmail.com')) && newData.val().matches(/^(new|reviewed|archived)$/)))"
+        },
+        "seen": {
+          ".validate": "newData.isBoolean() && (data.exists() || newData.val() === false)"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "notes": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 2000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "curriculum": {
+      ".read": true,
+      "$code": {
+        ".write": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+        ".validate": "$code.matches(/^DIP-[0-9]{2,3}$/) && newData.hasChildren(['title','facultyCode','assessmentType','target','outcomes','assessment','modules'])",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 200"
+        },
+        "facultyCode": {
+          ".validate": "newData.isString() && newData.val().matches(/^(I|II|III|IV)$/)"
+        },
+        "assessmentType": {
+          ".validate": "newData.isString() && newData.val().matches(/^(CAPSTONE|COURSEWORK|EXAM)$/)"
+        },
+        "expectation": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 200"
+        },
+        "target": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1000"
+        },
+        "outcomes": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1500"
+        },
+        "assessment": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1500"
+        },
+        "marketGap": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 800"
+        },
+        "bridgeSolution": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 800"
+        },
+        "image": {
+          ".validate": "newData.isString() && newData.val().length <= 600 && newData.val().beginsWith('https://')"
+        },
+        "modules": {
+          ".validate": "newData.hasChildren()",
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
+          }
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "messages": {
+      ".read": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      ".write": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      "$id": {
+        "key": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 140"
+        },
+        "type": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+        },
+        "recId": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 60"
+        },
+        "ref": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 30"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 160"
+        },
+        "to": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 200"
+        },
+        "channel": {
+          ".validate": "newData.isString() && newData.val().matches(/^(email|whatsapp|copy)$/)"
+        },
+        "template": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+        },
+        "subject": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 300"
+        },
+        "body": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 4000"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 120"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      ".indexOn": [
+        "createdAt",
+        "key"
+      ]
+    },
+    "templates": {
+      ".read": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      ".write": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      "$id": {
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+        },
+        "scope": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+        },
+        "subject": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 300"
+        },
+        "body": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 4000"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        },
+        ".validate": "$id.matches(/^[a-z0-9_]{2,40}$/)"
+      }
+    },
+    "settings": {
+      ".read": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      ".write": "auth != null && (auth.token.email == 'conlonsacademy@gmail.com')",
+      "messaging": {
+        "senderName": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 120"
+        },
+        "signature": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 800"
+        },
+        "feeNote": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 1000"
+        },
+        "feeLink": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 300"
+        },
+        "paymentInstructions": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 1000"
+        },
+        "countryCode": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 4"
+        },
+        "siteUrl": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 300"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

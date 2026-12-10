@@ -1,0 +1,15 @@
+rules_version = '2';
+// Firebase Storage rules: the public may ADD documents to an application folder (never read, change or delete them);
+// only the admin accounts below can read or manage files.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /uploads/{ref}/{file} {
+      allow create: if ref.matches('CABS-[0-9]{4}-[A-Z0-9]{8}')
+                    && file.matches('[A-Za-z0-9._-]{1,100}')
+                    && request.resource.size < 5 * 1024 * 1024
+                    && request.resource.contentType.matches('(application/pdf|image/jpeg|image/png|application/msword|application/vnd.openxmlformats-officedocument.wordprocessingml.document)');
+      allow read, update, delete: if request.auth != null && (request.auth.token.email == 'conlonsacademy@gmail.com');
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}
